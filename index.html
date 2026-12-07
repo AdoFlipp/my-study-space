@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Study Space | Free Online Study Notebook</title>
+<meta name="description" content="A free, simple study notebook to organise your school subjects, create notes, search revision materials and keep your learning organised." />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#4263eb" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="My Study Space — Free Study Notebook" />
+<meta property="og:description" content="Organise your subjects, create notes and keep your revision in one simple study space." />
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#1e293b;--muted:#64748b;--line:#e5eaf2;--blue:#4263eb;--blue2:#edf1ff;--red:#dc4545;--shadow:0 8px 28px rgba(35,52,90,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:600}
+.app{min-height:100vh;display:grid;grid-template-columns:260px 1fr}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;gap:11px;align-items:center;padding:0 8px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#4263eb,#8b5cf6);color:white;display:grid;place-items:center;font-size:22px}
+.brand strong{display:block;font-size:16px}.brand small{color:var(--muted)}
+.navlabel{font-size:11px;letter-spacing:1.2px;color:#94a3b8;font-weight:800;padding:0 10px;margin-bottom:5px}
+.subjects{display:grid;gap:5px}.subject{background:transparent;color:#475569;text-align:left;display:flex;align-items:center;gap:10px;padding:10px;border-radius:9px}.subject:hover,.subject.active{background:var(--blue2);color:var(--blue)}.dot{width:9px;height:9px;border-radius:50%;background:var(--c,#4263eb)}
+.sidebottom{margin-top:auto;display:grid;gap:9px}.offline{background:#effaf3;color:#16834b;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700}
+.main{padding:30px clamp(18px,4vw,52px);max-width:1500px;width:100%;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}.eyebrow{color:var(--blue);font-weight:800;font-size:12px;letter-spacing:1px;text-transform:uppercase}.top h1{font-size:29px;margin:4px 0 0;letter-spacing:-.7px}.top p{margin:4px 0;color:var(--muted)}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.primary{background:var(--blue);color:#fff}.soft{background:#eef2ff;color:var(--blue)}.plain{background:#f1f5f9;color:#475569}.danger{background:#fff0f0;color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:24px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px 19px;box-shadow:var(--shadow)}.stat span{color:var(--muted);font-size:13px}.stat strong{display:block;font-size:25px;margin-top:5px}
+.workspace{display:grid;grid-template-columns:minmax(260px, .85fr) minmax(360px,1.4fr);gap:17px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.cardhead{padding:17px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.cardhead h2{font-size:16px;margin:0}.search{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}.search:focus,input:focus,textarea:focus,select:focus{border-color:#8ba0ff;box-shadow:0 0 0 3px #4263eb18;outline:none}
+.notelist{padding:8px;max-height:610px;overflow:auto}.noteitem{padding:13px;border-radius:11px;cursor:pointer;border:1px solid transparent;margin-bottom:4px}.noteitem:hover{background:#f8faff}.noteitem.active{background:var(--blue2);border-color:#dce4ff}.noteitem strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.noteitem small{color:var(--muted)}.preview{color:#64748b;font-size:13px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.editor{padding:20px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:12px;color:var(--muted);font-weight:800}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);width:100%}.field textarea{min-height:330px;resize:vertical;line-height:1.65}.editorbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.savehint{color:#16834b;font-size:12px}.empty{padding:48px 20px;text-align:center;color:var(--muted)}.empty .big{font-size:38px;margin-bottom:8px}
+footer{color:#94a3b8;font-size:12px;text-align:center;padding:22px}
+.modalback{position:fixed;inset:0;background:#0f172a66;display:none;place-items:center;padding:18px;z-index:5}.modalback.show{display:grid}.modal{background:#fff;border-radius:16px;padding:22px;width:min(430px,100%);box-shadow:0 20px 70px #0003}.modal h3{margin:0 0 15px}.modal input{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;margin:7px 0 14px}.modalactions{display:flex;justify-content:flex-end;gap:8px}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:14px}.subjects{display:flex;overflow:auto}.subject{white-space:nowrap}.sidebottom{display:none}.workspace{grid-template-columns:1fr}.notelist{max-height:250px}.top{align-items:flex-start;flex-direction:column}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}}
+@media(max-width:460px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{display:none}.main{padding:18px 12px}.top h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">✎</div><div><strong>My Study Space</strong><small>Your personal study notebook</small></div></div>
+  <div><div class="navlabel">SUBJECT FOLDERS</div><div class="subjects" id="subjects"></div></div>
+  <div class="sidebottom"><div class="offline">● Notes stay in this browser</div><button class="soft" id="backupBtn">↓ Export backup</button><button class="plain" id="importBtn">↑ Import backup</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+</aside>
+<main class="main">
+  <div class="top"><div><div class="eyebrow">Your learning dashboard</div><h1 id="heading">All notes</h1><p>Capture ideas, organise revision and keep learning.</p></div><div class="actions"><button class="plain" id="exportBtn">Export backup</button><button class="primary" id="newBtn">＋ New note</button></div></div>
+  <section class="stats">
+    <div class="stat"><span>Total notes</span><strong id="totalNotes">0</strong></div>
+    <div class="stat"><span>Subjects</span><strong id="totalSubjects">7</strong></div>
+    <div class="stat"><span>Storage</span><strong>In this browser</strong></div>
+  </section>
+  <section class="workspace">
+    <div class="card"><div class="cardhead"><h2>My notes</h2><span id="listCount" style="color:#64748b;font-size:12px">0 notes</span></div><div style="padding:12px 12px 4px"><input class="search" id="search" placeholder="Search your notes..."></div><div class="notelist" id="noteList"></div></div>
+    <div class="card" id="editorCard"><div class="cardhead"><h2 id="editorHeading">Create a note</h2><span class="savehint" id="saveHint">Autosave is on</span></div><div class="editor" id="editor">
+      <div class="field"><label for="noteTitle">NOTE TITLE</label><input id="noteTitle" placeholder="e.g. Group VII – Halogens"></div>
+      <div class="field"><label for="noteSubject">SUBJECT FOLDER</label><select id="noteSubject"></select></div>
+      <div class="field"><label for="noteBody">YOUR NOTES</label><textarea id="noteBody" placeholder="Write your notes here...&#10;&#10;You can include definitions, examples, formulas and questions to review."></textarea></div>
+      <div class="editorbar"><span style="font-size:12px;color:#64748b" id="lastSaved">Saved locally in this browser</span><div class="actions"><button class="danger" id="deleteBtn" style="display:none">Delete</button><button class="primary" id="saveBtn">Save note</button></div></div>
+    </div></div>
+  </section>
+  <footer>Your notes are saved only in this browser on this device. They are not uploaded or shared with other visitors. Export a backup regularly.</footer>
+</main>
+</div>
+<div class="modalback" id="modal"><div class="modal"><h3>Add a subject folder</h3><label for="newSubject" style="font-size:13px;color:#64748b">Folder name</label><input id="newSubject" placeholder="e.g. Geography"><div class="modalactions"><button class="plain" id="cancelModal">Cancel</button><button class="primary" id="createSubject">Create folder</button></div></div></div>
+<script>
+const DEFAULT_SUBJECTS=["Mathematics","Physics","Chemistry","Computer Science","Business","Economics","English"];
+const COLORS=["#4263eb","#0f9d8a","#e18a35","#8b5cf6","#db5b83","#1596c5","#7b8794"];
+const KEY="myStudySpace_v1";
+let state=loadState(), currentSubject="All", currentId=null, draftTimer=null;
+function loadState(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.subjects)&&Array.isArray(s.notes))return s}catch(e){}return {subjects:DEFAULT_SUBJECTS,notes:[]}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));document.getElementById("saveHint").textContent="✓ Saved on this PC";document.getElementById("lastSaved").textContent="Last saved: "+new Date().toLocaleString()}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderSubjects(){const el=document.getElementById("subjects");el.innerHTML=`<button class="subject ${currentSubject==="All"?"active":""}" data-subject="All"><span>▦</span> All notes</button>`+state.subjects.map((s,i)=>`<button class="subject ${currentSubject===s?"active":""}" data-subject="${esc(s)}"><span class="dot" style="--c:${COLORS[i%COLORS.length]}"></span>${esc(s)} <span style="margin-left:auto;color:#94a3b8;font-size:12px">${state.notes.filter(n=>n.subject===s).length}</span></button>`).join("")+`<button class="subject" id="addSubject"><span>＋</span> Add subject</button>`;
+el.querySelectorAll("[data-subject]").forEach(b=>b.onclick=()=>{currentSubject=b.dataset.subject;currentId=null;clearEditor();render()});document.getElementById("addSubject").onclick=()=>{document.getElementById("modal").classList.add("show");document.getElementById("newSubject").focus()}}
+function renderList(){const q=document.getElementById("search").value.toLowerCase();let notes=state.notes.filter(n=>(currentSubject==="All"||n.subject===currentSubject)&&(`${n.title} ${n.body} ${n.subject}`).toLowerCase().includes(q)).sort((a,b)=>b.updated-a.updated);document.getElementById("listCount").textContent=notes.length+" notes";document.getElementById("noteList").innerHTML=notes.length?notes.map(n=>`<div class="noteitem ${n.id===currentId?"active":""}" data-id="${n.id}"><strong>${esc(n.title||"Untitled note")}</strong><small>${esc(n.subject)} · ${new Date(n.updated).toLocaleDateString()}</small><div class="preview">${esc(n.body||"No content yet")}</div></div>`).join(""):`<div class="empty"><div class="big">📒</div><strong>No notes found</strong><div style="font-size:13px;margin-top:5px">Create a note to get started.</div></div>`;document.querySelectorAll(".noteitem").forEach(el=>el.onclick=()=>openNote(el.dataset.id))}
+function render(){renderSubjects();renderList();document.getElementById("totalNotes").textContent=state.notes.length;document.getElementById("totalSubjects").textContent=state.subjects.length;document.getElementById("heading").textContent=currentSubject==="All"?"All notes":currentSubject;const sel=document.getElementById("noteSubject");sel.innerHTML=state.subjects.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("")}
+function clearEditor(){currentId=null;document.getElementById("noteTitle").value="";document.getElementById("noteBody").value="";document.getElementById("noteSubject").value=state.subjects.includes(currentSubject)?currentSubject:state.subjects[0];document.getElementById("editorHeading").textContent="Create a note";document.getElementById("deleteBtn").style.display="none";document.getElementById("saveHint").textContent="Autosave is on"}
+function openNote(id){const n=state.notes.find(x=>x.id===id);if(!n)return;currentId=id;document.getElementById("noteTitle").value=n.title;document.getElementById("noteBody").value=n.body;document.getElementById("noteSubject").value=n.subject;document.getElementById("editorHeading").textContent="Edit note";document.getElementById("deleteBtn").style.display="inline-block";renderList()}
+function saveNote(){const title=document.getElementById("noteTitle").value.trim()||"Untitled note",body=document.getElementById("noteBody").value,subject=document.getElementById("noteSubject").value;if(!body.trim()&&!document.getElementById("noteTitle").value.trim()){document.getElementById("saveHint").textContent="Write something before saving";return}let n=state.notes.find(x=>x.id===currentId);if(n){Object.assign(n,{title,body,subject,updated:Date.now()})}else{n={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title,body,subject,updated:Date.now()};state.notes.push(n);currentId=n.id}persist();document.getElementById("editorHeading").textContent="Edit note";document.getElementById("deleteBtn").style.display="inline-block";renderList();renderSubjects()}
+function scheduleSave(){document.getElementById("saveHint").textContent="Typing…";clearTimeout(draftTimer);draftTimer=setTimeout(()=>{if(document.getElementById("noteBody").value.trim()||document.getElementById("noteTitle").value.trim())saveNote()},650)}
+function exportBackup(){const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="my-study-space-backup.json";a.click();URL.revokeObjectURL(url)}
+function importBackup(file){const r=new FileReader();r.onload=()=>{try{const s=JSON.parse(r.result);if(!Array.isArray(s.subjects)||!Array.isArray(s.notes))throw Error();if(confirm("Import this backup? It will replace the notes currently stored in this browser.")){state={subjects:s.subjects,notes:s.notes};currentSubject="All";clearEditor();persist();render();alert("Backup imported successfully.")}}catch(e){alert("That file doesn't look like a valid Study Space backup.")}};r.readAsText(file)}
+document.getElementById("newBtn").onclick=()=>{clearEditor();if(currentSubject!=="All")document.getElementById("noteSubject").value=currentSubject;renderList();document.getElementById("noteTitle").focus()};
+document.getElementById("saveBtn").onclick=saveNote;
+["noteTitle","noteBody","noteSubject"].forEach(id=>document.getElementById(id).addEventListener("input",scheduleSave));
+document.getElementById("deleteBtn").onclick=()=>{if(currentId&&confirm("Delete this note? This cannot be undone unless you have a backup.")){state.notes=state.notes.filter(n=>n.id!==currentId);persist();clearEditor();render()}};
+document.getElementById("search").oninput=renderList;
+document.getElementById("backupBtn").onclick=exportBackup;document.getElementById("exportBtn").onclick=exportBackup;
+document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
+document.getElementById("importFile").onchange=e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value=""};
+document.getElementById("cancelModal").onclick=()=>document.getElementById("modal").classList.remove("show");
+document.getElementById("createSubject").onclick=()=>{const name=document.getElementById("newSubject").value.trim();if(!name)return;if(state.subjects.some(s=>s.toLowerCase()===name.toLowerCase())){alert("That subject folder already exists.");return}state.subjects.push(name);currentSubject=name;document.getElementById("newSubject").value="";document.getElementById("modal").classList.remove("show");persist();clearEditor();render()};
+document.getElementById("newSubject").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("createSubject").click()});
+render();clearEditor();
+</script>
+</body></html>
